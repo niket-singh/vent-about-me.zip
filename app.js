@@ -39,7 +39,7 @@ class VentingApp {
     initEmailJS() {
         // Initialize EmailJS - User needs to replace these with their actual credentials
         emailjs.init({
-            publicKey: "YOUR_PUBLIC_KEY", // Replace with your actual public key
+            publicKey: "O3EEEg_1KswlH-sWA", // Replace with your actual public key
         });
     }
 
@@ -310,8 +310,8 @@ class VentingApp {
 
     async sendEmail(data) {
         // Replace with your actual service ID and template ID
-        const serviceID = 'YOUR_SERVICE_ID';
-        const templateID = 'YOUR_TEMPLATE_ID';
+        const serviceID = 'service_tqtj43b';
+        const templateID = 'template_l49428r';
         
         return emailjs.send(serviceID, templateID, data);
     }
