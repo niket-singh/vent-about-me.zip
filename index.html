@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Got a Beef? Spill the Tea! ☕</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="floating-icons">
+                    <span class="floating-icon">💬</span>
+                    <span class="floating-icon">😭</span>
+                    <span class="floating-icon">😤</span>
+                    <span class="floating-icon">🔥</span>
+                    <span class="floating-icon">💔</span>
+                </div>
+                <h1 class="hero-title">Got a Beef with Me? Spill the Tea! ☕</h1>
+                <p class="hero-subtitle">Anonymous complaints welcomed (but probably not appreciated)</p>
+                <div class="complaint-counter">
+                    <span class="counter-number" id="complaintCounter">0</span>
+                    <span class="counter-text">complaints received today</span>
+                </div>
+                <div class="witty-quotes">
+                    <p class="quote" id="rotatingQuote">"A friend in need is a friend who complains" - Anonymous</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Pick Your Poison 🎯</h2>
+            <div class="categories-grid">
+                <button class="category-btn" data-category="no-reply">
+                    <span class="category-emoji">📱</span>
+                    <span class="category-name">They Never Reply to Texts</span>
+                </button>
+                <button class="category-btn" data-category="late">
+                    <span class="category-emoji">⏰</span>
+                    <span class="category-name">Chronic Lateness</span>
+                </button>
+                <button class="category-btn" data-category="movies">
+                    <span class="category-emoji">🎬</span>
+                    <span class="category-name">Terrible Movie Taste</span>
+                </button>
+                <button class="category-btn" data-category="food">
+                    <span class="category-emoji">🍕</span>
+                    <span class="category-name">Steals Food</span>
+                </button>
+                <button class="category-btn" data-category="jokes">
+                    <span class="category-emoji">🤡</span>
+                    <span class="category-name">Too Many Dad Jokes</span>
+                </button>
+                <button class="category-btn" data-category="broke">
+                    <span class="category-emoji">💸</span>
+                    <span class="category-name">Always Broke</span>
+                </button>
+                <button class="category-btn" data-category="other">
+                    <span class="category-emoji">😤</span>
+                    <span class="category-name">Other Crimes Against Humanity</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Complaint Form Section -->
+    <section class="complaint-form">
+        <div class="container">
+            <h2 class="section-title">Roast Me Professionally 🔥</h2>
+            <form id="complaintForm" class="form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="userName" class="form-label">Your Name (or stay anonymous, coward)</label>
+                        <input type="text" id="userName" name="userName" class="form-control" placeholder="John Doe... or not">
+                    </div>
+                    <div class="form-group">
+                        <label for="userEmail" class="form-label">Email (so I can plot revenge)</label>
+                        <input type="email" id="userEmail" name="userEmail" class="form-control" placeholder="totally.not.plotting@revenge.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="complaintCategory" class="form-label">Category of Complaint</label>
+                    <select id="complaintCategory" name="complaintCategory" class="form-control" required>
+                        <option value="">Choose your weapon...</option>
+                        <option value="no-reply">📱 They Never Reply to Texts</option>
+                        <option value="late">⏰ Chronic Lateness</option>
+                        <option value="movies">🎬 Terrible Movie Taste</option>
+                        <option value="food">🍕 Steals Food</option>
+                        <option value="jokes">🤡 Too Many Dad Jokes</option>
+                        <option value="broke">💸 Always Broke</option>
+                        <option value="other">😤 Other Crimes Against Humanity</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="complaintLevel" class="form-label">Complaint Level</label>
+                    <div class="slider-container">
+                        <input type="range" id="complaintLevel" name="complaintLevel" min="1" max="5" value="3" class="complaint-slider">
+                        <div class="slider-labels">
+                            <span>Mildly Annoyed</span>
+                            <span>Friendship Over</span>
+                        </div>
+                        <div class="level-emoji" id="levelEmoji">😠</div>
+                        <div class="level-text" id="levelText">Seriously?</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="complaintText" class="form-label">Main Complaint</label>
+                    <textarea id="complaintText" name="complaintText" class="form-control" rows="6" placeholder="Unleash your fury here... but make it funny" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="evidence" class="form-label">Evidence (Upload receipts, screenshots, photos, etc.)</label>
+                    <div class="file-upload">
+                        <input type="file" id="evidence" name="evidence" class="file-input" multiple accept="image/*,video/*,.pdf">
+                        <label for="evidence" class="file-label">
+                            <span class="file-icon">📎</span>
+                            <span class="file-text">Drop your receipts here</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn--primary btn--lg submit-btn">
+                    <span class="btn-text">Submit Your Literary Masterpiece</span>
+                    <span class="btn-loading hidden">Calculating hurt feelings...</span>
+                </button>
+            </form>
+
+            <!-- Success Message -->
+            <div id="successMessage" class="success-message hidden">
+                <div class="success-content">
+                    <div class="confetti"></div>
+                    <h3>🎉 Mission Accomplished!</h3>
+                    <p>Your complaint has been delivered! Expect petty retaliation soon.</p>
+                    <button id="submitAnother" class="btn btn--secondary">Submit Another Masterpiece</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Disclaimers Section -->
+    <section class="disclaimers">
+        <div class="container">
+            <h2 class="section-title">The Fine Print (That Nobody Reads) 📋</h2>
+            <div class="disclaimers-grid">
+                <div class="disclaimer-card">
+                    <div class="disclaimer-icon">⚖️</div>
+                    <p>All complaints will be read and judged harshly</p>
+                </div>
+                <div class="disclaimer-card">
+                    <div class="disclaimer-icon">🕵️</div>
+                    <p>Anonymous submissions will be detective-level investigated</p>
+                </div>
+                <div class="disclaimer-card">
+                    <div class="disclaimer-icon">📱</div>
+                    <p>Complaints may result in passive-aggressive social media posts</p>
+                </div>
+                <div class="disclaimer-card">
+                    <div class="disclaimer-icon">🔄</div>
+                    <p>Management reserves the right to counter-complain</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Made with ❤️ and questionable life choices</p>
+            <p>Powered by hurt feelings and EmailJS</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
